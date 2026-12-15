@@ -27,7 +27,7 @@
  --ft:'Archivo','Arial Narrow',system-ui,sans-serif;--fs:'Newsreader',Georgia,'Times New Roman',serif;--fx:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
  --ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
-html{font-size:106.25%;scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px;background:#fff;overflow-x:clip;scrollbar-color:#9fb3c3 #fff}
+html{font-size:106.25%;scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px;background:#fff;overflow-x:clip;scrollbar-color:#9fb3c3 #fff}
 body{margin:0;font:400 1rem/1.6 var(--fx);color:var(--tinta);background:#fff;caret-color:var(--azul-t);
  --bg:#fff;--surface:var(--papel);--text:var(--tinta);--muted:var(--suave);--accent:var(--azul-t);--line:var(--linea-b);--font:var(--fx);--asis-tone:var(--azul-t)}
 @media (min-width:1100px){html{font-size:112.5%}}
@@ -68,18 +68,32 @@ section{padding:var(--pad) 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .latido.anim i,.js .latido.anim path{animation:none;stroke-dashoffset:0}.js .rv{clip-path:none;transform:none;transition:none}.btn{transition:none}}
 
 /* cabecera */
-.cabecera{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--linea-b)}
+.cabecera{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--linea-b);transition:box-shadow .25s}
+.cabecera.bajo{box-shadow:0 10px 24px -18px rgba(18,41,59,.55)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px}
 .logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .logo img{height:48px;width:auto}
 .logo span{font:700 1.05rem/1.05 var(--ft);font-stretch:80%;color:var(--tinta)}.logo span small{display:block;font:500 .78rem/1.3 var(--fx);color:var(--gris)}
 .menu{display:flex;gap:24px}.menu a{text-decoration:none;font-weight:500;font-size:.96rem;color:var(--tinta);padding:6px 0;background:linear-gradient(var(--azul),var(--azul)) 0 100%/0 2px no-repeat;transition:background-size .25s var(--ease),color .2s}
-.menu a:hover{color:var(--azul-t);background-size:100% 2px}
+.menu a:hover,.menu a.on{color:var(--azul-t);background-size:100% 2px}.menu a.on{font-weight:600}
 .nav-der{display:flex;align-items:center;gap:10px}
 .nav-cta{min-height:46px;padding:0 18px;font-size:.95rem}
 .menu-btn{display:none;width:48px;height:48px;place-content:center;gap:5px;padding:0;border:1px solid var(--linea-b);border-radius:var(--r);background:#fff;color:var(--tinta);cursor:pointer}
 .menu-btn span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px}
-@media (max-width:1180px){.menu{display:none}.menu-btn{display:grid}}
+@media (min-width:980px) and (max-width:1180px){.menu{gap:15px}.menu a{font-size:.9rem}.logo span{display:none}}
+@media (min-width:980px){.menu-btn{display:none}}
+@media (max-width:979px){.menu{display:none}.menu-btn{display:grid}}
+/* pestañas del celular y la tableta: las secciones principales a la vista, se deslizan de lado */
+.pestanas{display:none}
+@media (max-width:979px){
+ html{scroll-padding-top:128px}
+ .nav{min-height:62px}
+ .pestanas{display:flex;gap:6px;position:relative;overflow-x:auto;scrollbar-width:none;padding:0 20px 10px;margin:0 auto;width:min(1200px,100%);
+  -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .pestanas::-webkit-scrollbar{display:none}
+ .pestanas a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;background:var(--papel);color:var(--tinta);text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap;transition:background-color .2s,color .2s}
+ .pestanas a:last-child{margin-right:28px}
+ .pestanas a.on{background:var(--noche);color:#fff}}
 @media (max-width:620px){.nav-cta{display:none}.logo img{height:44px}}
 .menu-movil{position:fixed;inset:0;z-index:95;background:#fff;color:var(--tinta);overflow-y:auto;animation:mm .22s ease}
 .menu-movil[hidden]{display:none}
@@ -344,13 +358,16 @@ html.mm-abierto{overflow:hidden}
  .barra-wa .btn{flex:1;min-height:52px}
  .fab{right:12px;bottom:10px;width:56px;height:56px;padding:0;justify-content:center;background:var(--noche);box-shadow:none}a.fab .fab-txt{display:none}
  html.mm-abierto .barra-wa{display:none}}
-.pop{position:fixed;right:18px;bottom:88px;z-index:58;width:min(350px,calc(100vw - 28px));background:#fff;color:var(--tinta);border:0;border-radius:var(--r);padding:18px 18px 16px;box-shadow:0 22px 50px -24px rgba(0,0,0,.45);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.pop{position:fixed;right:18px;bottom:88px;z-index:62;width:min(380px,calc(100vw - 28px));background:#fff;color:var(--tinta);border-radius:var(--r);overflow:hidden;box-shadow:0 24px 50px -22px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
 .pop[hidden]{display:none}.pop.on{opacity:1;transform:none}
-.pop p{margin:0 36px 12px 0;font-size:.98rem;line-height:1.45}.pop p b{display:block;font:800 1.2rem/1.2 var(--ft);font-stretch:80%;margin-bottom:4px}
-.pop-x{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--suave);font-size:26px;line-height:1;cursor:pointer}
-.pop-x:hover{background:var(--papel)}
-.pop .btn{min-height:46px;width:100%;font-size:.96rem}
-@media (max-width:760px){.pop{right:12px;left:12px;width:auto;bottom:86px}}
+.pop-video{position:relative;background:var(--papel);aspect-ratio:16/9}
+.pop-video video{display:block;width:100%;height:100%;object-fit:cover}
+.pop-txt{padding:16px 18px 18px}
+.pop-txt p{margin:0 0 14px;font-size:.98rem;line-height:1.45;color:var(--suave)}.pop-txt p b{display:block;font:800 1.15rem/1.2 var(--ft);font-stretch:80%;color:var(--tinta);margin-bottom:4px}
+.pop-x{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(13,31,45,.72);color:#fff;cursor:pointer;transition:background-color .2s}
+.pop-x:hover{background:var(--noche)}.pop-x .i{width:20px;height:20px}
+.pop .btn{min-height:48px;width:100%;font-size:.96rem}
+@media (max-width:760px){.pop{right:12px;left:12px;width:auto;bottom:86px;max-width:440px;margin:0 auto}.pop-sub{display:none}.pop-txt{padding:12px 14px 14px}.pop-txt p{margin-bottom:10px}}
 @media (prefers-reduced-motion:reduce){.pop{transition:none}}
 /* celular: compacto sin perder contenido */
 @media (max-width:620px){
@@ -385,7 +402,9 @@ html.mm-abierto{overflow:hidden}
  <a class="logo" href="#inicio" aria-label="Doctor PC Concón, ir al inicio"><img src="assets/logo-doctor-pc.png" alt="Doctor PC" width="406" height="379"><span>Doctor PC Concón<small>Técnico a domicilio</small></span></a>
  <nav class="menu" aria-label="Secciones"><a href="#nosotros">Quiénes somos</a><a href="#servicios">Servicios</a><a href="#recuperacion">Recuperación</a><a href="#como-trabajamos">Cómo trabajamos</a><a href="#trabajos">Trabajos</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a></nav>
  <div class="nav-der"><a class="btn btn-wa nav-cta" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M9 8.6c.2 2.9 2.6 5.4 5.6 5.8l1-1.1 1.9.8-.4 1.8c-4.6.4-8.8-3.6-8.5-8.3l1.8-.4.8 1.9z"/></svg>WhatsApp</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><span></span><span></span><span></span></button></div>
-</div></header>
+</div>
+<nav class="pestanas" aria-label="Secciones principales"><a href="#servicios">Servicios</a><a href="#como-trabajamos">Cómo trabajamos</a><a href="#trabajos">Trabajos</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a></nav>
+</header>
 
 <main id="inicio">
 <section class="portada"><div class="wrap port-g">
@@ -558,7 +577,20 @@ html.mm-abierto{overflow:hidden}
 <div class="barra-wa"><a class="btn btn-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M9 8.6c.2 2.9 2.6 5.4 5.6 5.8l1-1.1 1.9.8-.4 1.8c-4.6.4-8.8-3.6-8.5-8.3l1.8-.4.8 1.9z"/></svg>Escribir por WhatsApp</a></div>
 <a class="fab" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="fab-txt">WhatsApp</span></a>
 
-<div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-t" hidden><button class="pop-x" type="button" aria-label="Cerrar aviso">&times;</button><p id="pop-t"><b>¿Su computador anda lento o no enciende?</b>Antes de reemplazarlo, pida un diagnóstico a domicilio.</p><a class="btn btn-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20saber%20si%20mi%20computador%20tiene%20soluci%C3%B3n." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M9 8.6c.2 2.9 2.6 5.4 5.6 5.8l1-1.1 1.9.8-.4 1.8c-4.6.4-8.8-3.6-8.5-8.3l1.8-.4.8 1.9z"/></svg>Consultar por WhatsApp</a></div>
+<!-- VENTANA EMERGENTE CON VIDEO.
+     Hoy el video es un montaje de FOTOS REALES de su ficha de Google (lo arma material/v5_video.py): no es un video de Enrique trabajando, y el texto lo dice así.
+     Cuando Enrique mande un video real suyo:
+       1) Pasarlo a MP4 H.264 liviano, sin audio (de todas formas se reproduce silenciado):
+          ffmpeg -i original.mp4 -vf "scale=-2:720" -an -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart assets/video-enrique.mp4
+       2) Sacar el póster: ffmpeg -i assets/video-enrique.mp4 -frames:v 1 -q:v 4 assets/video-enrique.jpg
+       3) Cambiar data-src y data-poster del <video> de abajo, y el aria-label.
+       4) Cambiar el título «Así trabaja Doctor PC: fotos reales de equipos atendidos» por uno que diga que es él trabajando.
+     Si el video es vertical, cambiar en el CSS .pop-video{aspect-ratio:16/9} por 9/16 y achicar el ancho de .pop. -->
+<div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-t" hidden>
+ <div class="pop-video"><video muted loop playsinline preload="none" data-src="assets/video-trabajos.mp4" data-poster="assets/video-trabajos.jpg" aria-label="Montaje de fotos reales de equipos atendidos por Doctor PC" width="1280" height="720"></video></div>
+ <button class="pop-x" type="button" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div class="pop-txt"><p id="pop-t"><b>Así trabaja Doctor PC: fotos reales de equipos atendidos.</b><span class="pop-sub">¿Su computador anda lento o no enciende? Antes de reemplazarlo, pida un diagnóstico a domicilio.</span></p><a class="btn btn-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20saber%20si%20mi%20computador%20tiene%20soluci%C3%B3n." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M9 8.6c.2 2.9 2.6 5.4 5.6 5.8l1-1.1 1.9.8-.4 1.8c-4.6.4-8.8-3.6-8.5-8.3l1.8-.4.8 1.9z"/></svg>Consultar por WhatsApp</a></div>
+</div>
 
 <script>
 (function(){
@@ -575,8 +607,18 @@ html.mm-abierto{overflow:hidden}
   D.addEventListener('keydown',function(ev){if(m.hidden)return;if(ev.key==='Escape'){cerrar(true);return}
    if(ev.key==='Tab'){var f=m.querySelectorAll('a,button'),a=f[0],z=f[f.length-1];
     if(ev.shiftKey&&D.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&D.activeElement===z){ev.preventDefault();a.focus()}}});
-  window.addEventListener('resize',function(){if(window.innerWidth>1180)cerrar(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>979)cerrar(false)});
  }
+ /* sección activa en el menú y en las pestañas (IntersectionObserver) */
+ var cab=D.querySelector('.cabecera'),pes=D.querySelector('.pestanas');
+ var GRUPO={nosotros:'nosotros',filosofia:'nosotros',diferencia:'nosotros',servicios:'servicios',recuperacion:'recuperacion','como-trabajamos':'como-trabajamos',trabajos:'trabajos',opiniones:'opiniones',contacto:'contacto'};
+ var enl=[].slice.call(D.querySelectorAll('.menu a,.pestanas a'));
+ function activa(id){var g=GRUPO[id]||'';enl.forEach(function(a){var on=g&&a.getAttribute('href')==='#'+g;a.classList.toggle('on',!!on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+   if(on&&pes&&a.parentNode===pes&&pes.scrollWidth>pes.clientWidth)pes.scrollTo({left:Math.max(0,a.offsetLeft-20),behavior:'smooth'})})}
+ if('IntersectionObserver' in window){var vis=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)activa(x.target.id)})},{rootMargin:'-38% 0px -58% 0px'});
+  [].forEach.call(D.querySelectorAll('main>section'),function(s){vis.observe(s)})}
+ function sombra(){if(cab)cab.classList.toggle('bajo',window.scrollY>120)}
+ window.addEventListener('scroll',sombra,{passive:true});sombra();
  /* misión y visión: abiertas en pantallas grandes, plegadas en el celular */
  var mq=window.matchMedia('(max-width:699px)');
  function mv(){[].forEach.call(D.querySelectorAll('.mv-d'),function(d){if(mq.matches)d.removeAttribute('open');else d.setAttribute('open','')})}
@@ -613,12 +655,13 @@ html.mm-abierto{overflow:hidden}
 })();
 </script>
 <script>
-/* ventana emergente discreta: una vez por sesión, a los 25 s o al intentar salir (escritorio) */
+/* ventana emergente discreta con el video de fotos reales: una vez por sesión, a los 25 s o al intentar salir (escritorio). El video se descarga solo al abrirse. */
 (function(){var K='dpc-pop',pop=document.getElementById('pop');if(!pop)return;try{if(sessionStorage.getItem(K))return}catch(e){}
- var x=pop.querySelector('.pop-x'),ok=false;
+ var x=pop.querySelector('.pop-x'),ok=false,v=pop.querySelector('video'),quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function video(){if(!v)return;if(!v.getAttribute('src')){v.poster=v.getAttribute('data-poster');v.src=v.getAttribute('data-src')}if(quieto){v.controls=true;return}var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}
  function ocupado(){var a=document.activeElement,as=document.querySelector('.asis');return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||(as&&!as.hidden)||document.documentElement.classList.contains('mm-abierto')}
- function abrir(){if(ok)return;if(ocupado()){setTimeout(abrir,8000);return}ok=true;try{sessionStorage.setItem(K,'1')}catch(e){}document.removeEventListener('mouseout',salida);pop.hidden=false;requestAnimationFrame(function(){pop.classList.add('on')});document.addEventListener('keydown',esc)}
- function cerrar(){pop.classList.remove('on');document.removeEventListener('keydown',esc);setTimeout(function(){pop.hidden=true},300)}
+ function abrir(){if(ok)return;if(ocupado()){setTimeout(abrir,8000);return}ok=true;try{sessionStorage.setItem(K,'1')}catch(e){}document.removeEventListener('mouseout',salida);pop.hidden=false;video();requestAnimationFrame(function(){pop.classList.add('on')});document.addEventListener('keydown',esc)}
+ function cerrar(){if(v)v.pause();pop.classList.remove('on');document.removeEventListener('keydown',esc);setTimeout(function(){pop.hidden=true},300)}
  function esc(e){if(e.key==='Escape')cerrar()}
  function salida(e){if(!e.relatedTarget&&e.clientY<=0)abrir()}
  x.addEventListener('click',cerrar);pop.querySelector('a').addEventListener('click',function(){setTimeout(cerrar,150)});
