@@ -30,7 +30,7 @@
     '<div class="asis-log" aria-live="polite"></div>' +
     '<div class="asis-opts"></div>' +
     '<form class="asis-form"><label class="asis-sr" for="asis-in">Escriba su duda</label>' +
-    '<input id="asis-in" type="text" autocomplete="off" maxlength="200" placeholder="O escribe su duda aquí">' +
+    '<input id="asis-in" type="text" autocomplete="off" maxlength="200" placeholder="O escriba su duda aquí">' +
     '<button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>';
   document.body.appendChild(root);
 
@@ -114,7 +114,7 @@
     var que = st.det ? st.det.toLowerCase() + ' (' + st.svc.toLowerCase() + ')' : st.svc.toLowerCase();
     var cuando = st.when.m;
     var msg = 'Hola ' + C.persona + ', vi su página web y me gustaría agendar: ' + que + '. ' + cuando;
-    say(LLAMADA ? 'Listo. Esto le puede decir cuando llames:' : ('Listo. Este es el mensaje que le llegaría a ' + C.persona + ':'), function () {
+    say(LLAMADA ? 'Listo. Esto le puede decir cuando llame:' : ('Listo. Este es el mensaje que le llegaría a ' + C.persona + ':'), function () {
       var q = line('quote', msg);
       link(LLAMADA ? 'Llamar ahora' : 'Enviar por WhatsApp', wa(msg));
       chip('Empezar de nuevo', function () { me('Empezar de nuevo'); start(); });
