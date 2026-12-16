@@ -440,6 +440,35 @@ html.mm-abierto{overflow:hidden}
 .ram-play:focus-visible{outline:3px solid #8ee6b0;outline-offset:3px}
 @media (max-width:760px){.ram-cab{grid-template-columns:1fr}.ram-modulo{margin-inline:-8px}}
 @media (prefers-reduced-motion:reduce){.ram-pulsos path{animation:none;opacity:0}}
+/* ---------- movimiento (16-12 tarde) ---------- */
+.port-fondo{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.port-fondo .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+.port-fondo .b1{width:46vw;height:46vw;max-width:620px;max-height:620px;background:#a9cdea;right:-6%;top:-18%;animation:deriva1 18s ease-in-out infinite alternate}
+.port-fondo .b2{width:34vw;height:34vw;max-width:460px;max-height:460px;background:#9fd9b4;left:-8%;bottom:-20%;opacity:.45;animation:deriva2 22s ease-in-out infinite alternate}
+.port-fondo .b3{width:26vw;height:26vw;max-width:340px;max-height:340px;background:#7fb3dc;left:38%;top:30%;opacity:.3;animation:deriva3 16s ease-in-out infinite alternate}
+@keyframes deriva1{to{transform:translate(-14%,18%) scale(1.12)}}
+@keyframes deriva2{to{transform:translate(22%,-16%) scale(1.15)}}
+@keyframes deriva3{to{transform:translate(-30%,20%) scale(.85)}}
+.port-fondo svg{position:absolute;inset:0;width:100%;height:100%}
+.port-fondo .pistas path{fill:none;stroke:rgba(35,95,138,.13);stroke-width:1.5}
+.port-fondo .chispas path{fill:none;stroke:#3a7fab;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:14 900;stroke-dashoffset:914;animation:chispa 7s linear infinite;opacity:.75}
+.port-fondo .chispas path:nth-child(2){animation-delay:1.6s;stroke:#1f7a46}.port-fondo .chispas path:nth-child(3){animation-delay:3.1s}.port-fondo .chispas path:nth-child(4){animation-delay:4.4s;stroke:#1f7a46}.port-fondo .chispas path:nth-child(5){animation-delay:5.6s}
+.port-fondo .nodos circle{fill:#fff;stroke:rgba(35,95,138,.35);stroke-width:1.5}
+@keyframes chispa{to{stroke-dashoffset:0}}
+.cinta-srv{background:var(--noche);color:#e6eef4;overflow:hidden;border-block:1px solid rgba(169,205,234,.25)}
+.cinta-srv .pista{display:flex;gap:0;width:max-content;animation:cintaSrv 34s linear infinite;padding-block:16px}
+.cinta-srv span{display:inline-flex;align-items:center;gap:22px;padding-right:22px;font:700 1.05rem/1 var(--ft);font-stretch:85%;letter-spacing:.01em;white-space:nowrap}
+.cinta-srv span::after{content:"";width:9px;height:9px;border-radius:2px;background:#8ee6b0;transform:rotate(45deg)}
+.cinta-srv:hover .pista{animation-play-state:paused}
+@keyframes cintaSrv{to{transform:translateX(-50%)}}
+.papel{background-color:var(--papel);background-image:radial-gradient(rgba(35,95,138,.09) 1.2px,transparent 1.3px);background-size:24px 24px;animation:papelMueve 40s linear infinite}
+@keyframes papelMueve{to{background-position:240px 120px}}
+.js .sube{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.js .sube.visto{opacity:1;transform:none}
+.srv{transition:transform .3s var(--ease),background-color .3s}
+.srv:hover{transform:translateX(6px)}
+.srv:hover .srv-letra{color:#1f7a46}
+@media (prefers-reduced-motion:reduce){.port-fondo .blob,.port-fondo .chispas path,.cinta-srv .pista,.papel{animation:none!important}.js .sube{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -455,7 +484,7 @@ html.mm-abierto{overflow:hidden}
 </header>
 
 <main id="inicio">
-<section class="portada"><div class="wrap port-g">
+<section class="portada"><div class="port-fondo" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice"><g class="pistas"><path d="M0 120 H260 L300 160 H560 L600 120 H900"/><path d="M0 520 H180 L240 460 H520 L560 500 H1400"/><path d="M1440 80 H1180 L1130 130 H980 L940 90 H760"/><path d="M1440 600 H1220 L1170 550 H1000 L960 590 H820"/><path d="M700 0 V90 L740 130 V260"/><path d="M1100 700 V610 L1060 570 V430"/></g><g class="chispas"><path d="M0 120 H260 L300 160 H560 L600 120 H900"/><path d="M0 520 H180 L240 460 H520 L560 500 H1400"/><path d="M1440 80 H1180 L1130 130 H980 L940 90 H760"/><path d="M1440 600 H1220 L1170 550 H1000 L960 590 H820"/><path d="M700 0 V90 L740 130 V260"/></g><g class="nodos"><circle cx="900" cy="120" r="5"/><circle cx="1400" cy="500" r="5"/><circle cx="760" cy="90" r="5"/><circle cx="820" cy="590" r="5"/><circle cx="740" cy="260" r="5"/><circle cx="1060" cy="430" r="5"/></g></svg></div><div class="wrap port-g">
  <div class="port-txt">
   <h1>Su computador tiene solución. <span class="seg">Técnico a domicilio en Concón y Viña del&nbsp;Mar.</span></h1>
   <p class="sub">Reparación, mantención y optimización de computadores y notebooks, con atención directa del técnico y sin gastar de más.</p>
@@ -470,6 +499,7 @@ html.mm-abierto{overflow:hidden}
 </div>
 </section>
 
+<div class="cinta-srv" aria-hidden="true"><div class="pista"><span>Diagnóstico a domicilio</span><span>Mantención y limpieza</span><span>Formateo e instalación de Windows</span><span>Cambio a disco SSD</span><span>Recuperación de datos</span><span>Optimización del rendimiento</span><span>Eliminación de virus</span><span>Concón y Viña del Mar</span><span>Diagnóstico a domicilio</span><span>Mantención y limpieza</span><span>Formateo e instalación de Windows</span><span>Cambio a disco SSD</span><span>Recuperación de datos</span><span>Optimización del rendimiento</span><span>Eliminación de virus</span><span>Concón y Viña del Mar</span></div></div>
 <section id="nosotros"><div class="wrap tec-g">
  <figure class="marco">
   <div class="foto"><img class="rv" src="assets/enrique-trabajando.jpg" alt="Enrique Lafuente trabajando en un notebook" width="1200" height="900" loading="lazy"></div>
@@ -639,7 +669,7 @@ html.mm-abierto{overflow:hidden}
        4) Cambiar el título «Así trabaja Doctor PC: fotos reales de equipos atendidos» por uno que diga que es él trabajando.
      Si el video es vertical, cambiar en el CSS .pop-video{aspect-ratio:16/9} por 9/16 y achicar el ancho de .pop. -->
 <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-t" hidden>
- <div class="pop-video"><video muted loop playsinline preload="none" data-src="assets/video-enrique.mp4" data-poster="assets/video-enrique.jpg" aria-label="Video de Enrique en la costa de Concón, midiendo un cargador de notebook e instalando un disco SSD" width="480" height="600"></video><button class="pop-son" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> <span class="pop-son-t">Escuchar su jingle</span></button><audio preload="none" data-src="assets/jingle-doctor-pc.mp3"></audio></div>
+ <div class="pop-video"><video muted loop playsinline preload="none" data-src="assets/video-enrique.mp4" data-poster="assets/video-enrique.jpg" aria-label="Video de Doctor PC: diagnóstico de un cargador, instalación de un disco SSD y su configuración, con fotos de trabajos" width="480" height="600"></video><button class="pop-son" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> <span class="pop-son-t">Escuchar su jingle</span></button><audio preload="none" data-src="assets/jingle-doctor-pc.mp3"></audio></div>
  <button class="pop-x" type="button" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <div class="pop-txt"><p id="pop-t"><b>Así trabaja Enrique, de Doctor PC.</b><span class="pop-sub">¿Su computador anda lento o no enciende? Antes de reemplazarlo, pida un diagnóstico a domicilio.</span></p><a class="btn btn-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20saber%20si%20mi%20computador%20tiene%20soluci%C3%B3n." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M9 8.6c.2 2.9 2.6 5.4 5.6 5.8l1-1.1 1.9.8-.4 1.8c-4.6.4-8.8-3.6-8.5-8.3l1.8-.4.8 1.9z"/></svg>Consultar por WhatsApp</a></div>
 </div>
@@ -746,6 +776,15 @@ if(navigator.sendBeacon)navigator.sendBeacon('https://n8n-production-003b9.up.ra
  au.addEventListener('ended',function(){marca(false);au.currentTime=0;pinta()});
  au.addEventListener('timeupdate',pinta);au.addEventListener('loadedmetadata',pinta);
  var pa=document.querySelector('#pop audio');if(pa)pa.addEventListener('play',function(){if(!au.paused)au.pause()});
+})();
+</script>
+<script>
+(function(){if(!('IntersectionObserver' in window))return;
+ var sel='main h2, #nosotros .ficha, #filosofia li, .srv, .camino li, #como-trabajamos li, .opinion, #preguntas details, .intro, .bandera';
+ var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('.portada,#jingle,.pop')});
+ els.forEach(function(e,i){e.classList.add('sube');e.style.transitionDelay=((i%4)*70)+'ms'});
+ var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visto');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(function(e){io.observe(e)});
 })();
 </script>
 </body>
