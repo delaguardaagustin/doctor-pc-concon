@@ -365,6 +365,10 @@ html.mm-abierto{overflow:hidden}
 .pop[hidden]{display:none}.pop.on{opacity:1;transform:none}
 .pop-video{position:relative;background:var(--papel);aspect-ratio:16/9}
 .pop-video video{display:block;width:100%;height:100%;object-fit:cover}
+.pop-video{aspect-ratio:auto!important;width:100%;height:min(425px,48vh)}
+.pop.pop{max-width:340px}
+.pop-son{position:absolute;left:10px;bottom:10px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(13,31,45,.78);color:#fff;font:600 .88rem/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background-color .2s}
+.pop-son:hover,.pop-son[aria-pressed="true"]{background:#1f8a5b}
 .pop-txt{padding:16px 18px 18px}
 .pop-txt p{margin:0 0 14px;font-size:.98rem;line-height:1.45;color:var(--suave)}.pop-txt p b{display:block;font:800 1.15rem/1.2 var(--ft);font-stretch:80%;color:var(--tinta);margin-bottom:4px}
 .pop-x{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(13,31,45,.72);color:#fff;cursor:pointer;transition:background-color .2s}
@@ -595,9 +599,9 @@ html.mm-abierto{overflow:hidden}
        4) Cambiar el título «Así trabaja Doctor PC: fotos reales de equipos atendidos» por uno que diga que es él trabajando.
      Si el video es vertical, cambiar en el CSS .pop-video{aspect-ratio:16/9} por 9/16 y achicar el ancho de .pop. -->
 <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-t" hidden>
- <div class="pop-video"><video muted loop playsinline preload="none" data-src="assets/video-trabajos.mp4" data-poster="assets/video-trabajos.jpg" aria-label="Montaje de fotos reales de Enrique Lafuente trabajando y de equipos que ha atendido" width="1280" height="720"></video></div>
+ <div class="pop-video"><video muted loop playsinline preload="none" data-src="assets/video-enrique.mp4" data-poster="assets/video-enrique.jpg" aria-label="Video de Enrique en la costa de Concón, midiendo un cargador de notebook e instalando un disco SSD" width="480" height="600"></video><button class="pop-son" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> <span class="pop-son-t">Escuchar su jingle</span></button><audio preload="none" data-src="assets/jingle-doctor-pc.mp3"></audio></div>
  <button class="pop-x" type="button" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- <div class="pop-txt"><p id="pop-t"><b>Así trabaja Enrique, de Doctor PC: fotos reales de su trabajo.</b><span class="pop-sub">¿Su computador anda lento o no enciende? Antes de reemplazarlo, pida un diagnóstico a domicilio.</span></p><a class="btn btn-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20saber%20si%20mi%20computador%20tiene%20soluci%C3%B3n." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M9 8.6c.2 2.9 2.6 5.4 5.6 5.8l1-1.1 1.9.8-.4 1.8c-4.6.4-8.8-3.6-8.5-8.3l1.8-.4.8 1.9z"/></svg>Consultar por WhatsApp</a></div>
+ <div class="pop-txt"><p id="pop-t"><b>Así trabaja Enrique, de Doctor PC.</b><span class="pop-sub">¿Su computador anda lento o no enciende? Antes de reemplazarlo, pida un diagnóstico a domicilio.</span></p><a class="btn btn-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20saber%20si%20mi%20computador%20tiene%20soluci%C3%B3n." target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M9 8.6c.2 2.9 2.6 5.4 5.6 5.8l1-1.1 1.9.8-.4 1.8c-4.6.4-8.8-3.6-8.5-8.3l1.8-.4.8 1.9z"/></svg>Consultar por WhatsApp</a></div>
 </div>
 
 <script>
@@ -665,11 +669,12 @@ html.mm-abierto{overflow:hidden}
 <script>
 /* ventana emergente discreta con el video de fotos reales: una vez por sesión, a los 25 s o al intentar salir (escritorio). El video se descarga solo al abrirse. */
 (function(){var K='dpc-pop',pop=document.getElementById('pop');if(!pop)return;try{if(sessionStorage.getItem(K))return}catch(e){}
+ var au=pop.querySelector('audio'),sb=pop.querySelector('.pop-son');if(sb&&au)sb.addEventListener('click',function(){if(!au.getAttribute('src'))au.src=au.getAttribute('data-src');if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){});sb.setAttribute('aria-pressed','true');sb.querySelector('.pop-son-t').textContent='Pausar el jingle'}else{au.pause();sb.setAttribute('aria-pressed','false');sb.querySelector('.pop-son-t').textContent='Escuchar su jingle'}});
  var x=pop.querySelector('.pop-x'),ok=false,v=pop.querySelector('video'),quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  function video(){if(!v)return;if(!v.getAttribute('src')){v.poster=v.getAttribute('data-poster');v.src=v.getAttribute('data-src')}if(quieto){v.controls=true;return}var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}
  function ocupado(){var a=document.activeElement,as=document.querySelector('.asis');return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||(as&&!as.hidden)||document.documentElement.classList.contains('mm-abierto')}
  function abrir(){if(ok)return;if(ocupado()){setTimeout(abrir,8000);return}ok=true;try{sessionStorage.setItem(K,'1')}catch(e){}document.removeEventListener('mouseout',salida);pop.hidden=false;video();requestAnimationFrame(function(){pop.classList.add('on')});document.addEventListener('keydown',esc)}
- function cerrar(){if(v)v.pause();pop.classList.remove('on');document.removeEventListener('keydown',esc);setTimeout(function(){pop.hidden=true},300)}
+ function cerrar(){if(v)v.pause();if(au)au.pause();pop.classList.remove('on');document.removeEventListener('keydown',esc);setTimeout(function(){pop.hidden=true},300)}
  function esc(e){if(e.key==='Escape')cerrar()}
  function salida(e){if(!e.relatedTarget&&e.clientY<=0)abrir()}
  x.addEventListener('click',cerrar);pop.querySelector('a').addEventListener('click',function(){setTimeout(cerrar,150)});

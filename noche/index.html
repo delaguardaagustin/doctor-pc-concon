@@ -387,6 +387,10 @@ body .fab .fab-txt{display:none}
 .pop[hidden]{display:none}.pop.on{opacity:1;transform:none}
 .pop-video{position:relative;background:var(--plano);aspect-ratio:16/9}
 .pop-video video{display:block;width:100%;height:100%;object-fit:cover}
+.pop-video{aspect-ratio:auto!important;width:100%;height:min(425px,48vh)}
+.pop.pop{max-width:340px}
+.pop-son{position:absolute;left:10px;bottom:10px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(13,31,45,.78);color:#fff;font:600 .88rem/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background-color .2s}
+.pop-son:hover,.pop-son[aria-pressed="true"]{background:#1f8a5b}
 .pop-txt{padding:12px 14px 14px}
 .pop-txt p{margin:0 0 10px;font-size:.96rem;line-height:1.45;color:var(--suave)}
 .pop-txt p b{display:block;font:500 1.22rem/1.2 var(--serif);color:var(--texto);margin-bottom:4px}
@@ -790,9 +794,9 @@ body .fab .fab-txt{display:none}
 <a class="fab" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span class="fab-txt">Consultar</span></a>
 <!-- VENTANA EMERGENTE CON VIDEO (la misma de la versión de día, en colores de noche). El video es un montaje de FOTOS REALES; si Enrique manda un video suyo, cambiarlo aquí y en ../index.html. -->
 <div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-t" hidden>
- <div class="pop-video"><video muted loop playsinline preload="none" data-src="../assets/video-trabajos.mp4" data-poster="../assets/video-trabajos.jpg" aria-label="Montaje de fotos reales de Enrique Lafuente trabajando y de equipos que ha atendido" width="1280" height="720"></video></div>
+ <div class="pop-video"><video muted loop playsinline preload="none" data-src="../assets/video-enrique.mp4" data-poster="../assets/video-enrique.jpg" aria-label="Video de Enrique en la costa de Concón, midiendo un cargador de notebook e instalando un disco SSD" width="480" height="600"></video><button class="pop-son" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> <span class="pop-son-t">Escuchar su jingle</span></button><audio preload="none" data-src="../assets/jingle-doctor-pc.mp3"></audio></div>
  <button class="pop-x" type="button" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- <div class="pop-txt"><p id="pop-t"><b>Así trabaja Enrique, de Doctor PC: fotos reales de su trabajo.</b><span class="pop-sub">¿Su computador anda lento o no enciende? Antes de reemplazarlo, pida un diagnóstico a domicilio.</span></p><a class="boton oro" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20saber%20si%20mi%20computador%20tiene%20soluci%C3%B3n." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp</a></div>
+ <div class="pop-txt"><p id="pop-t"><b>Así trabaja Enrique, de Doctor PC.</b><span class="pop-sub">¿Su computador anda lento o no enciende? Antes de reemplazarlo, pida un diagnóstico a domicilio.</span></p><a class="boton oro" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20saber%20si%20mi%20computador%20tiene%20soluci%C3%B3n." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp</a></div>
 </div>
 
 <script>
@@ -886,11 +890,12 @@ body .fab .fab-txt{display:none}
 <script>
 /* ventana emergente con el video: una vez por sesión (compartida con la versión de día), a los 25 s o al intentar salir (escritorio). El video se descarga solo al abrirse. */
 (function(){var K='dpc-pop',pop=document.getElementById('pop');if(!pop)return;try{if(sessionStorage.getItem(K))return}catch(e){}
+ var au=pop.querySelector('audio'),sb=pop.querySelector('.pop-son');if(sb&&au)sb.addEventListener('click',function(){if(!au.getAttribute('src'))au.src=au.getAttribute('data-src');if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){});sb.setAttribute('aria-pressed','true');sb.querySelector('.pop-son-t').textContent='Pausar el jingle'}else{au.pause();sb.setAttribute('aria-pressed','false');sb.querySelector('.pop-son-t').textContent='Escuchar su jingle'}});
  var x=pop.querySelector('.pop-x'),ok=false,v=pop.querySelector('video'),quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  function video(){if(!v)return;if(!v.getAttribute('src')){v.poster=v.getAttribute('data-poster');v.src=v.getAttribute('data-src')}if(quieto){v.controls=true;return}var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}
  function ocupado(){var a=document.activeElement,as=document.querySelector('.asis');return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||(as&&!as.hidden)||document.documentElement.classList.contains('mm-abierto')}
  function abrir(){if(ok)return;if(ocupado()){setTimeout(abrir,8000);return}ok=true;try{sessionStorage.setItem(K,'1')}catch(e){}document.removeEventListener('mouseout',salida);pop.hidden=false;video();requestAnimationFrame(function(){pop.classList.add('on')});document.addEventListener('keydown',esc)}
- function cerrar(){if(v)v.pause();pop.classList.remove('on');document.removeEventListener('keydown',esc);setTimeout(function(){pop.hidden=true},300)}
+ function cerrar(){if(v)v.pause();if(au)au.pause();pop.classList.remove('on');document.removeEventListener('keydown',esc);setTimeout(function(){pop.hidden=true},300)}
  function esc(e){if(e.key==='Escape')cerrar()}
  function salida(e){if(!e.relatedTarget&&e.clientY<=0)abrir()}
  x.addEventListener('click',cerrar);pop.querySelector('a').addEventListener('click',function(){setTimeout(cerrar,150)});
