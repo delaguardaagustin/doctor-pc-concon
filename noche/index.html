@@ -382,6 +382,21 @@ ul,ol{margin:0;padding:0;list-style:none}
 .fab .i{width:24px;height:24px}
 body .fab .fab-txt{display:none}
 
+/* ---------- ventana emergente con el video (igual que la versión de día) ---------- */
+.pop{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:62;max-width:440px;margin:0 auto;background:var(--plano-2);color:var(--texto);border:1px solid var(--linea-2);border-radius:18px;overflow:hidden;box-shadow:0 28px 60px -24px rgba(0,0,0,.9);opacity:0;transform:translateY(12px);transition:opacity .35s var(--salida),transform .35s var(--salida)}
+.pop[hidden]{display:none}.pop.on{opacity:1;transform:none}
+.pop-video{position:relative;background:var(--plano);aspect-ratio:16/9}
+.pop-video video{display:block;width:100%;height:100%;object-fit:cover}
+.pop-txt{padding:12px 14px 14px}
+.pop-txt p{margin:0 0 10px;font-size:.96rem;line-height:1.45;color:var(--suave)}
+.pop-txt p b{display:block;font:500 1.22rem/1.2 var(--serif);color:var(--texto);margin-bottom:4px}
+.pop-sub{display:none}
+.pop-x{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--linea-2);border-radius:50%;background:rgba(11,14,18,.78);color:var(--texto);cursor:pointer;transition:border-color .2s}
+.pop-x:hover{border-color:var(--oro)}.pop-x .i{width:20px;height:20px}
+.pop .boton{width:100%;min-height:48px;font-size:.96rem}
+@media (min-width:900px){.pop{left:auto;right:22px;bottom:92px;width:380px;margin:0}.pop-sub{display:inline}.pop-txt{padding:16px 18px 18px}.pop-txt p{margin-bottom:14px}}
+@media (prefers-reduced-motion:reduce){.pop{transition:none}}
+
 /* ---------- tamaños ---------- */
 @media (min-width:600px){
  .campos2{grid-template-columns:1fr 1fr}
@@ -773,6 +788,12 @@ body .fab .fab-txt{display:none}
 
 <div class="barra-wa"><a class="boton oro" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a></div>
 <a class="fab" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span class="fab-txt">Consultar</span></a>
+<!-- VENTANA EMERGENTE CON VIDEO (la misma de la versión de día, en colores de noche). El video es un montaje de FOTOS REALES; si Enrique manda un video suyo, cambiarlo aquí y en ../index.html. -->
+<div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-t" hidden>
+ <div class="pop-video"><video muted loop playsinline preload="none" data-src="../assets/video-trabajos.mp4" data-poster="../assets/video-trabajos.jpg" aria-label="Montaje de fotos reales de Enrique Lafuente trabajando y de equipos que ha atendido" width="1280" height="720"></video></div>
+ <button class="pop-x" type="button" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div class="pop-txt"><p id="pop-t"><b>Así trabaja Enrique, de Doctor PC: fotos reales de su trabajo.</b><span class="pop-sub">¿Su computador anda lento o no enciende? Antes de reemplazarlo, pida un diagnóstico a domicilio.</span></p><a class="boton oro" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20saber%20si%20mi%20computador%20tiene%20soluci%C3%B3n." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp</a></div>
+</div>
 
 <script>
 (function(){
@@ -860,6 +881,22 @@ body .fab .fab-txt{display:none}
   W.open(u,'_blank','noopener');
  });
  [].forEach.call(D.querySelectorAll('#fVisita input,#fVisita textarea'),function(el){el.addEventListener('input',function(){if(el.getAttribute('aria-invalid')==='true'&&el.value.trim().length>=(+el.getAttribute('minlength')||1))el.setAttribute('aria-invalid','false')})});
+})();
+</script>
+<script>
+/* ventana emergente con el video: una vez por sesión (compartida con la versión de día), a los 25 s o al intentar salir (escritorio). El video se descarga solo al abrirse. */
+(function(){var K='dpc-pop',pop=document.getElementById('pop');if(!pop)return;try{if(sessionStorage.getItem(K))return}catch(e){}
+ var x=pop.querySelector('.pop-x'),ok=false,v=pop.querySelector('video'),quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function video(){if(!v)return;if(!v.getAttribute('src')){v.poster=v.getAttribute('data-poster');v.src=v.getAttribute('data-src')}if(quieto){v.controls=true;return}var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}
+ function ocupado(){var a=document.activeElement,as=document.querySelector('.asis');return (a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||(as&&!as.hidden)||document.documentElement.classList.contains('mm-abierto')}
+ function abrir(){if(ok)return;if(ocupado()){setTimeout(abrir,8000);return}ok=true;try{sessionStorage.setItem(K,'1')}catch(e){}document.removeEventListener('mouseout',salida);pop.hidden=false;video();requestAnimationFrame(function(){pop.classList.add('on')});document.addEventListener('keydown',esc)}
+ function cerrar(){if(v)v.pause();pop.classList.remove('on');document.removeEventListener('keydown',esc);setTimeout(function(){pop.hidden=true},300)}
+ function esc(e){if(e.key==='Escape')cerrar()}
+ function salida(e){if(!e.relatedTarget&&e.clientY<=0)abrir()}
+ x.addEventListener('click',cerrar);pop.querySelector('a').addEventListener('click',function(){setTimeout(cerrar,150)});
+ var fab=document.querySelector('.fab');if(fab)fab.addEventListener('click',function(){if(!pop.hidden)cerrar()});
+ setTimeout(abrir,25000);if(window.matchMedia&&matchMedia('(pointer:fine)').matches)document.addEventListener('mouseout',salida);
+ window.dpcPop=abrir;
 })();
 </script>
 <link rel="stylesheet" href="../asistente.css">
