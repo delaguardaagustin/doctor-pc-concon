@@ -1,0 +1,25 @@
+@font-face{font-family:"Ibarra Real Nova";font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/fonts/ibarra-real-nova-latin.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(../assets/fonts/manrope-latin.woff2) format("woff2")}
+:root{--fondo:#0b0e12;--plano:#10151b;--texto:#eef2f5;--suave:#b0bcc7;--oro:#d8ac54;--oro-claro:#e7c378;--senal:#5ec8e8;--linea:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.68 "Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color:#dbe2e8;background:var(--fondo);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 420px);mask-image:linear-gradient(180deg,#000,transparent 420px)}
+a{color:var(--oro);text-underline-offset:3px}
+a:hover{color:var(--oro-claro)}
+:focus-visible{outline:2px solid var(--senal);outline-offset:3px}
+.w{width:min(760px,100% - 40px);margin:0 auto}
+.top{border-bottom:1px solid var(--linea);background:rgba(11,14,18,.9)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.marca{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--texto);font:600 1.1rem/1.1 "Ibarra Real Nova",Georgia,serif}
+.marca img{width:38px;height:auto;border-radius:9px;background:#fff;padding:3px}
+.volver{font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+main{padding:48px 0 64px}
+h1{font:500 clamp(2.3rem,7vw,3.4rem)/1.02 "Ibarra Real Nova",Georgia,serif;color:var(--texto);margin:0 0 10px;letter-spacing:-.015em}
+h2{font-size:1.15rem;margin:38px 0 8px;font-weight:700;color:var(--texto)}
+h2::before{content:"";display:inline-block;width:18px;height:1px;background:var(--senal);vertical-align:middle;margin-right:10px}
+strong{color:var(--texto)}
+.fecha{color:var(--suave);margin:0 0 24px;font:500 .78rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase}
+.caja{background:var(--plano);border:1px solid var(--linea);border-left:3px solid var(--senal);padding:16px 18px;border-radius:12px;color:var(--texto)}
+ul{padding-left:1.2em}li{margin:0 0 8px}
+.pie{border-top:1px solid var(--linea);color:var(--suave);font-size:.95rem;padding:26px 0 36px}
