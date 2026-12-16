@@ -1024,7 +1024,7 @@ body .fab .fab-txt{display:none}
   [].forEach.call(document.querySelectorAll('[data-ver-video]'),function(b){b.addEventListener('click',abrir);});
   window.dpcPop=abrir;
   var visto=false;try{visto=sessionStorage.getItem('dpc-pop')==='1';sessionStorage.setItem('dpc-pop','1');}catch(e){}
-  if(!visto)setTimeout(abrir,900);
+  if(!visto)setTimeout(abrir,600);
 })();
 </script>
 <link rel="stylesheet" href="../asistente.css">
