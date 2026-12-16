@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://reparaciondoctorpc.cl/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Doctor PC Concón · Técnico de computadores a domicilio"><meta name="twitter:description" content="Reparación, mantención y optimización de computadores y notebooks a domicilio en Concón, Viña del Mar y alrededores."><meta name="twitter:image" content="https://reparaciondoctorpc.cl/assets/vista.jpg">
 <meta name="theme-color" content="#12293b">
 <link rel="icon" href="assets/icono.png">
 <link rel="apple-touch-icon" href="assets/icono-180.png">
@@ -397,6 +397,16 @@ html.mm-abierto{overflow:hidden}
 .filo-cab h2{font-size:clamp(1.9rem,3vw,2.7rem)}
 #filosofia{padding-bottom:calc(var(--pad) * .55)}#filosofia+#servicios{padding-top:0}
 #filosofia+#servicios>.wrap{border-top:1px solid var(--linea-b);padding-top:calc(var(--pad) * .55)}
+
+/* v8 · fondos: hoja técnica en la portada y foto real de un notebook abierto detrás del cierre */
+.portada{position:relative;isolation:isolate;overflow:hidden}
+.portada::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(rgba(35,95,138,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(35,95,138,.075) 1px,transparent 1px);
+ background-size:28px 28px;-webkit-mask-image:radial-gradient(120% 90% at 80% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(120% 90% at 80% 30%,#000 30%,transparent 75%)}
+.portada::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(720px,90vw);aspect-ratio:1;right:-8%;top:-12%;border-radius:50%;background:radial-gradient(closest-side,rgba(169,205,234,.55),transparent)}
+.cierre{position:relative;isolation:isolate;overflow:hidden;background:var(--noche) url(assets/fondo-cierre.jpg) center/cover no-repeat}
+.cierre::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,41,59,.93),rgba(18,41,59,.84) 50%,rgba(13,31,45,.96))}
+.pie-leg{display:flex;flex-wrap:wrap;gap:8px 22px}
 </style>
 </head>
 <body>
@@ -538,9 +548,9 @@ html.mm-abierto{overflow:hidden}
   <form class="form" id="fVisita" novalidate>
    <h3>Solicitar diagnóstico o visita</h3>
    <p class="nota-f">Complete los datos y se abre WhatsApp con el mensaje listo para enviar.</p>
-   <div class="campos2"><label class="campo">Nombre<input id="fNombre" name="nombre" autocomplete="name" required placeholder="Su nombre"></label><label class="campo">Comuna<input id="fComuna" name="comuna" autocomplete="address-level2" required placeholder="Ej.: Concón"></label></div>
-   <label class="campo">Equipo<input id="fEquipo" name="equipo" required placeholder="Ej.: notebook HP, PC de escritorio"></label>
-   <label class="campo">¿Qué le pasa?<textarea id="fProblema" name="problema" required placeholder="Ej.: está muy lento y se calienta"></textarea></label>
+   <div class="campos2"><label class="campo">Nombre<input id="fNombre" name="nombre" autocomplete="name" maxlength="60" required placeholder="Su nombre"></label><label class="campo">Comuna<input id="fComuna" name="comuna" autocomplete="address-level2" maxlength="40" required placeholder="Ej.: Concón"></label></div>
+   <label class="campo">Equipo<input id="fEquipo" name="equipo" maxlength="80" required placeholder="Ej.: notebook HP, PC de escritorio"></label>
+   <label class="campo">¿Qué le pasa?<textarea id="fProblema" name="problema" maxlength="600" required placeholder="Ej.: está muy lento y se calienta"></textarea></label>
    <p class="aviso-f" id="fAviso" role="status"></p>
    <button class="btn btn-wa" type="submit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M9 8.6c.2 2.9 2.6 5.4 5.6 5.8l1-1.1 1.9.8-.4 1.8c-4.6.4-8.8-3.6-8.5-8.3l1.8-.4.8 1.9z"/></svg>Enviar por WhatsApp</button>
    <small>Esta página no guarda ni envía sus datos: solo arma el mensaje y abre WhatsApp.</small>
@@ -561,7 +571,7 @@ html.mm-abierto{overflow:hidden}
  <div><img src="assets/logo-claro.png" alt="Doctor PC" width="406" height="379" loading="lazy"><p><strong style="color:#fff">Doctor PC Concón</strong></p><p>Reparación, mantención y optimización de computadores y notebooks a domicilio.</p><p>Responsable técnico: Enrique Lafuente Díaz-Ripoll, Técnico Superior en Informática.</p></div>
  <div><b>Contacto</b><ul><li><a href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener">WhatsApp +56 9 3591 2774</a></li><li><a href="https://www.instagram.com/doctorpc_chile/" target="_blank" rel="noopener">Instagram @doctorpc_chile</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Doctor%20PC%20Conc%C3%B3n&amp;query_place_id=ChIJZWiuPyDX8KAR--V8i1e7zvE" target="_blank" rel="noopener">Opiniones en Google</a></li><li><a href="https://calendar.app.google/jKxZfcaCFyLXcHvq6" target="_blank" rel="noopener">Solicitar hora en línea</a></li></ul></div>
  <div><b>Atención</b><p>Solo a domicilio</p><p>Concón, Viña del Mar y alrededores</p><p>Con coordinación previa por WhatsApp</p></div>
-</div><div class="wrap pie-b"><span>&copy; <span id="y">2026</span> Doctor PC Concón</span><a href="#inicio">Volver arriba</a></div></footer>
+</div><div class="wrap pie-b"><span>&copy; <span id="y">2026</span> Doctor PC Concón</span><span class="pie-leg"><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a><a href="#inicio">Volver arriba</a></span></div></footer>
 
 <div id="menu-movil" class="menu-movil" hidden><div class="mm-in">
  <div class="mm-cab"><a class="logo" href="#inicio" aria-label="Doctor PC Concón, ir al inicio"><img src="assets/logo-doctor-pc.png" alt="Doctor PC" width="406" height="379"></a><button class="mm-cerrar" type="button" aria-label="Cerrar menú"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -672,7 +682,7 @@ html.mm-abierto{overflow:hidden}
 <!-- contador de visitas -->
 <script>(function(){try{var L=localStorage,S=sessionStorage;if(location.search.indexOf('yo=1')>-1)L.setItem('soy-de-la-casa','1');
 if(L.getItem('soy-de-la-casa')||S.getItem('visita-contada'))return;S.setItem('visita-contada','1');
-var s=location.pathname.split('/').filter(Boolean)[0]||'',c=JSON.stringify({s:s});if(!s)return;
+var s=location.hostname.indexOf('github.io')>-1?(location.pathname.split('/').filter(Boolean)[0]||''):'doctor-pc-concon',c=JSON.stringify({s:s});if(!s)return;
 if(navigator.sendBeacon)navigator.sendBeacon('https://n8n-production-003b9.up.railway.app/webhook/visita',c);else fetch('https://n8n-production-003b9.up.railway.app/webhook/visita',{method:'POST',body:c,keepalive:true});}catch(e){}})();</script>
 </body>
 </html>
