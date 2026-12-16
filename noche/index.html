@@ -525,6 +525,23 @@ body .fab .fab-txt{display:none}
 @media (prefers-reduced-motion:reduce){.ram-pulsos path{animation:none;opacity:0}}
 .ram{padding:clamp(76px,10vw,128px) 0}
 .ram h2{font-family:inherit;font-weight:800;letter-spacing:-.02em;margin:0}
+/* ---------- más movimiento en la portada (16-12 tarde) ---------- */
+.auras{position:absolute;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.auras span{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.auras .a1{width:min(620px,70vw);aspect-ratio:1;background:rgba(94,200,232,.20);right:-10%;top:-14%;animation:aura1 19s ease-in-out infinite alternate}
+.auras .a2{width:min(480px,60vw);aspect-ratio:1;background:rgba(216,172,84,.14);left:-10%;bottom:-18%;animation:aura2 23s ease-in-out infinite alternate}
+.auras .a3{width:min(360px,46vw);aspect-ratio:1;background:rgba(94,200,232,.10);left:40%;top:34%;animation:aura3 17s ease-in-out infinite alternate}
+@keyframes aura1{to{transform:translate(-16%,20%) scale(1.15)}}
+@keyframes aura2{to{transform:translate(24%,-18%) scale(1.18)}}
+@keyframes aura3{to{transform:translate(-34%,16%) scale(.82)}}
+.portada::before{animation:rejilla 30s linear infinite}
+@keyframes rejilla{to{background-position:44px 88px}}
+.barrido{position:absolute;left:0;right:0;top:0;height:120px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(94,200,232,.07) 70%,rgba(94,200,232,.28) 99%,transparent);animation:barrido 9s cubic-bezier(.45,0,.55,1) infinite;opacity:.8}
+@keyframes barrido{from{transform:translateY(-140px)}to{transform:translateY(110vh)}}
+.placa .pad{animation:pad 3.2s ease-in-out infinite}
+.placa .pad:nth-child(2n){animation-delay:1.1s}.placa .pad:nth-child(3n){animation-delay:2.2s}
+@keyframes pad{0%,100%{stroke:rgba(94,200,232,.3)}50%{stroke:rgba(94,200,232,.95);filter:drop-shadow(0 0 5px rgba(94,200,232,.8))}}
+@media (prefers-reduced-motion:reduce){.auras span,.portada::before,.barrido,.placa .pad{animation:none!important}.barrido{display:none}}
 </style>
 </head>
 <body>
@@ -589,6 +606,8 @@ body .fab .fab-txt{display:none}
    <circle class="pad" cx="1020" cy="300" r="5"/><circle class="pad" cx="1170" cy="520" r="5"/><circle class="pad" cx="1120" cy="420" r="5"/><circle class="pad" cx="1140" cy="120" r="5"/><circle class="pad" cx="1030" cy="730" r="5"/><circle class="pad" cx="130" cy="440" r="5"/><circle class="pad" cx="330" cy="650" r="5"/>
   </g>
  </svg>
+ <div class="auras" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+ <div class="barrido" aria-hidden="true"></div>
  <div class="foco" aria-hidden="true"></div>
  <div class="ancho port-g">
   <div class="port-txt">
