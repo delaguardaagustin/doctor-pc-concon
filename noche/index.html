@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../assets/icono-180.png">
 <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibarra-real-nova-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/enrique-concon-600.jpg" as="image" imagesrcset="../assets/enrique-concon-600.jpg 600w, ../assets/enrique-concon.jpg 960w" imagesizes="(min-width:900px) 46vw, 100vw">
+<link rel="preload" href="../assets/t-enrique-cliente-2.jpg" as="image">
 <script>document.documentElement.className='js'</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://doctorpcchile.cl/#negocio","name":"Doctor PC Concón","alternateName":"Doctor PC","description":"Servicio técnico de computadores y notebooks a domicilio en Concón y Viña del Mar: reparación de computadores, mantención de notebooks, optimización y recuperación de equipos antiguos.","url":"https://doctorpcchile.cl/","telephone":"+56935912774","image":"https://doctorpcchile.cl/assets/enrique-retrato.jpg","logo":"https://doctorpcchile.cl/assets/logo-doctor-pc.png","areaServed":[{"@type":"City","name":"Concón"},{"@type":"City","name":"Viña del Mar"}],"sameAs":["https://www.instagram.com/doctorpc_chile/","https://www.google.com/maps?cid=17424069993019794939"],"employee":{"@type":"Person","name":"Enrique Lafuente Díaz-Ripoll","jobTitle":"Técnico Superior en Informática"},"knowsAbout":["Servicio técnico de notebooks en Concón","Reparación de computadores en Concón","Mantención de notebooks en Concón","Técnico de computadores a domicilio","Recuperación de equipos antiguos","Instalación de SSD y memoria RAM"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Servicios de Doctor PC Concón","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Diagnóstico y reparación","areaServed":"Concón"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Mantención y limpieza","areaServed":"Concón"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Optimización y actualización","areaServed":"Concón"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Formateo e instalación de sistemas","areaServed":"Concón"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Respaldo y recuperación de datos","areaServed":"Concón"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Reparación y recuperación de equipos antiguos","areaServed":"Concón"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Asistencia y soporte informático","areaServed":"Concón"}}]},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"27","bestRating":"5"}}</script>
 <style>
@@ -138,7 +138,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .lead{font-size:clamp(1.05rem,1.4vw,1.2rem);color:#d6dde4;max-width:31em}
 /* el retrato, encuadrado como en una pantalla de revisión */
 .retrato{position:relative;margin:0;border-radius:18px;overflow:hidden;background:var(--borde-foto);aspect-ratio:16/10}
-.retrato img{width:100%;height:100%;object-fit:cover;object-position:32% 30%}
+.retrato img{width:100%;height:100%;object-fit:cover;object-position:80% 40%}
 .retrato::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none}
 .esquinas{position:absolute;inset:12px;pointer-events:none;z-index:2}
 .esquinas i{position:absolute;width:18px;height:18px;border:2px solid var(--senal)}
@@ -398,7 +398,7 @@ body .fab .fab-txt{display:none}
  .port-txt>.retrato{grid-column:2;grid-row:1/span 4;align-self:center}
  .port-txt>.etiqueta{align-self:end}
  .retrato{aspect-ratio:4/3;border-radius:24px}
- .retrato img{object-position:32% 30%}
+ .retrato img{object-position:80% 40%}
  .quien-g{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
  .difer-g{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}
  .difer-g .cab{position:sticky;top:110px}
@@ -406,7 +406,7 @@ body .fab .fab-txt{display:none}
  .srv-f-foto{aspect-ratio:3/4;max-height:420px}
  .rec-g{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
  .monitor-pie{grid-template-columns:1fr auto}
- .mosaico{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,240px);grid-template-areas:"a a b c" "a a b d" "e e f g" "h h f g"}
+ .mosaico{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,240px);grid-template-areas:"a a b c" "a a b d" "e e f g" "e e f g"}
  .mosaico figure,.mosaico figure.ancha{aspect-ratio:auto;grid-column:auto}
  .mosaico figure:nth-child(1){grid-area:a}.mosaico figure:nth-child(2){grid-area:b}.mosaico figure:nth-child(3){grid-area:c}.mosaico figure:nth-child(4){grid-area:d}.mosaico figure:nth-child(5){grid-area:e}.mosaico figure:nth-child(6){grid-area:f}.mosaico figure:nth-child(7){grid-area:g}.mosaico figure:nth-child(8){grid-area:h}
  .pasos-g{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start}
@@ -609,7 +609,7 @@ body .fab .fab-txt{display:none}
 <header class="cabecera">
  <div class="ancho">
   <a class="marca" href="#inicio" aria-label="Doctor PC Concón, ir al inicio"><img src="../assets/logo-doctor-pc.png" alt="" width="406" height="379"><span><b>Doctor PC Concón</b><small>Técnico a domicilio</small></span></a>
-  <nav class="menu" aria-label="Secciones"><a href="#nosotros">Quién lo atiende</a><a href="#servicios">Servicios</a><a href="#recuperacion">Recuperación</a><a href="#trabajos">Trabajos</a><a href="#como-trabajamos">Cómo trabajamos</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a></nav>
+  <nav class="menu" aria-label="Secciones"><a href="#como-trabajamos">Cómo trabajamos</a><a href="#nosotros">Quién lo atiende</a><a href="#servicios">Servicios</a><a href="#recuperacion">Recuperación</a><a href="#trabajos">Trabajos</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a></nav>
   <div class="cab-der">
    <a class="boton oro chico cab-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><span></span><span></span><span></span></button>
@@ -618,9 +618,9 @@ body .fab .fab-txt{display:none}
 </header>
 
 <div id="menu-movil" class="menu-movil" hidden>
- <nav class="mm-nav" aria-label="Menú"><a href="#nosotros"><span>01</span>Quién lo atiende</a><a href="#servicios"><span>02</span>Servicios</a><a href="#recuperacion"><span>03</span>Recuperación de equipos</a><a href="#trabajos"><span>04</span>Nuestros trabajos</a><a href="#como-trabajamos"><span>05</span>Cómo trabajamos</a><a href="#opiniones"><span>06</span>Opiniones</a><a href="#preguntas"><span>07</span>Preguntas frecuentes</a><a href="#contacto"><span>08</span>Contacto y agenda</a></nav>
- <a class="boton oro" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
- <p>A domicilio en Concón, Viña del Mar y alrededores · <a class="enlace" href="https://www.instagram.com/doctorpc_chile/" target="_blank" rel="noopener">@doctorpc_chile</a></p>
+ <nav class="mm-nav" aria-label="Menú"><a href="#como-trabajamos"><span>01</span>Cómo trabajamos</a><a href="#nosotros"><span>02</span>Quién lo atiende</a><a href="#servicios"><span>03</span>Servicios</a><a href="#recuperacion"><span>04</span>Recuperación de equipos</a><a href="#trabajos"><span>05</span>Nuestros trabajos</a><a href="#opiniones"><span>06</span>Opiniones</a><a href="#preguntas"><span>07</span>Preguntas frecuentes</a><a href="#contacto"><span>08</span>Contacto y agenda</a></nav>
+
+ <p>Concón, Viña del Mar y alrededores · <a class="enlace" href="https://www.instagram.com/doctorpc_chile/" target="_blank" rel="noopener">@doctorpc_chile</a></p>
 </div>
 
 <main id="contenido">
@@ -659,13 +659,13 @@ body .fab .fab-txt{display:none}
    <span class="etiqueta">Servicio técnico · Concón</span>
    <h1><span class="l"><span>Su computador</span></span><span class="l"><span><em>tiene solución.</em></span></span><span class="seg">Técnico a domicilio en Concón y Viña del&nbsp;Mar.</span></h1>
    <figure class="retrato">
-    <img src="../assets/enrique-concon.jpg" srcset="../assets/enrique-concon-600.jpg 600w, ../assets/enrique-concon.jpg 960w" sizes="(min-width:900px) 46vw, 100vw" alt="Enrique Lafuente, técnico de Doctor PC, en la costa de Concón" width="960" height="1696" fetchpriority="high">
+    <img src="../assets/t-enrique-cliente-2.jpg" sizes="(min-width:900px) 46vw, 100vw" alt="Enrique Lafuente, técnico de Doctor PC, atendiendo a un cliente en su computador" width="689" height="1536" fetchpriority="high">
     <span class="escaner" aria-hidden="true"></span>
     <span class="esquinas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <a class="nota" href="https://www.google.com/maps/search/?api=1&amp;query=Doctor%20PC%20Conc%C3%B3n&amp;query_place_id=ChIJZWiuPyDX8KAR--V8i1e7zvE" target="_blank" rel="noopener" aria-label="4,9 de 5 con 27 opiniones en Google"><b data-cuenta="4.9" data-dec="1">4,9</b><span><span class="est" aria-hidden="true">★★★★★</span><br><span data-cuenta="27">27</span> opiniones en Google</span></a>
    </figure>
    <p class="lead">Reparación, mantención y optimización de computadores y notebooks, con atención directa del técnico y sin gastar de más.</p>
-   <div class="acciones"><a class="boton oro" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Solicitar diagnóstico por WhatsApp</a><a class="boton" href="#servicios">Conocer nuestros servicios</a><button class="boton ver-video" type="button" data-ver-video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Ver video</button></div>
+   <div class="acciones"><a class="boton" href="#servicios">Conocer nuestros servicios</a><button class="boton ver-video" type="button" data-ver-video><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Ver video</button></div>
   </div>
  </div>
  <div class="latido-banda">
@@ -683,6 +683,19 @@ body .fab .fab-txt{display:none}
  </div>
 </div>
 
+<section class="seccion" id="como-trabajamos">
+ <div class="ancho pasos-g">
+  <div class="cab"><span class="etiqueta">Cómo trabajamos</span><h2>Cinco etapas, <em>sin sorpresas.</em></h2></div>
+  <ol class="pasos" id="pasos">
+   <li><span class="nodo" aria-hidden="true">01</span><h3>Contacto y coordinación</h3><p>Escríbanos por WhatsApp o use el formulario, y coordinamos el día y la hora.</p></li>
+   <li><span class="nodo" aria-hidden="true">02</span><h3>Visita y diagnóstico</h3><p>Vamos a su domicilio y revisamos el equipo.</p></li>
+   <li><span class="nodo" aria-hidden="true">03</span><h3>Explicación y cotización</h3><p>Le explicamos qué tiene y cuánto cuesta, antes de empezar.</p></li>
+   <li><span class="nodo" aria-hidden="true">04</span><h3>Intervención</h3><p>Solo con su autorización. Le avisamos el avance y le enviamos fotos.</p></li>
+   <li><span class="nodo" aria-hidden="true">05</span><h3>Entrega y verificación</h3><p>Le entregamos el equipo y comprobamos que todo funcione bien.</p></li>
+  </ol>
+ </div>
+</section>
+
 <section class="seccion" id="nosotros">
  <div class="ancho quien-g">
   <figure class="marco">
@@ -697,7 +710,7 @@ body .fab .fab-txt{display:none}
     <details class="mv-d" open><summary>Misión</summary><p>Entregar diagnóstico, reparación, mantenimiento y optimización informática con atención personalizada, transparente y de confianza. Acompañamos a personas, familias y pequeños negocios explicando cada procedimiento, para recuperar el potencial de sus equipos, alargar su vida útil y evitar gastos innecesarios.</p></details>
     <details class="mv-d" open><summary>Visión</summary><p>Ser un servicio técnico de referencia en Concón y alrededores por la calidad, la confianza y la atención personalizada, y por encontrar soluciones donde otros recomiendan reemplazar. Y aportar a un consumo tecnológico más consciente: reparar, actualizar, reutilizar y reducir los residuos electrónicos.</p></details>
    </div>
-   <div class="datos-quien rv"><span><svg class="i" aria-hidden="true"><use href="#i-casa"/></svg>A domicilio, con coordinación previa</span><a class="enlace" href="https://www.instagram.com/doctorpc_chile/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg>@doctorpc_chile</a></div>
+   <div class="datos-quien rv"><span><svg class="i" aria-hidden="true"><use href="#i-casa"/></svg>Atención con coordinación previa</span><a class="enlace" href="https://www.instagram.com/doctorpc_chile/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg>@doctorpc_chile</a></div>
   </div>
  </div>
 </section>
@@ -717,20 +730,20 @@ body .fab .fab-txt{display:none}
 
 <section class="seccion" id="servicios">
  <div class="ancho">
-  <div class="cab"><span class="etiqueta">Servicios · A domicilio</span><h2>¿En qué le podemos <em>ayudar?</em></h2><p class="intro">Siete áreas de trabajo, todas a domicilio. Abra cada una para ver lo que incluye, o consulte por WhatsApp con el mensaje ya escrito.</p></div>
+  <div class="cab"><span class="etiqueta">Servicios</span><h2>¿En qué le podemos <em>ayudar?</em></h2><p class="intro">Siete áreas de trabajo. Abra cada una para ver lo que incluye.</p></div>
   <div class="srv-l">
-   <article class="srv rv"><span class="srv-letra" aria-hidden="true">A</span><div><details><summary><h3>Diagnóstico y reparación</h3><p>Encontramos la causa de la falla, de hardware o de software, y le explicamos cómo resolverla.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Fallas de hardware y software</li><li>Equipos que no encienden o no inician</li><li>Problemas de arranque y errores del sistema</li><li>Pantallas azules, bloqueos y reinicios</li><li>Conectividad, USB, Bluetooth y periféricos</li><li>Controladores (drivers)</li><li>Componentes y almacenamiento</li></ul></details><a class="srv-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%3A%20diagn%C3%B3stico%20y%20reparaci%C3%B3n." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: Diagnóstico y reparación"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar</a></div></article>
-   <article class="srv rv"><span class="srv-letra" aria-hidden="true">B</span><div><details><summary><h3>Mantención y limpieza</h3><p>Limpieza interna y externa para que su equipo no se caliente y trabaje mejor.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Mantención interna y externa</li><li>Ventiladores y refrigeración</li><li>Limpieza de disipadores</li><li>Cambio de pasta térmica</li><li>Revisión de temperaturas</li><li>Prevención de sobrecalentamiento</li></ul></details><a class="srv-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%3A%20mantenci%C3%B3n%20y%20limpieza." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: Mantención y limpieza"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar</a></div></article>
-   <article class="srv rv"><span class="srv-letra" aria-hidden="true">C</span><div><details><summary><h3>Optimización y actualización</h3><p>Más velocidad con ajustes, SSD, memoria RAM y un sistema al día.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Windows 10 y 11</li><li>Sistemas operativos compatibles</li><li>Drivers</li><li>Inicio y procesos</li><li>Instalación de SSD</li><li>Ampliación de memoria RAM</li><li>Migración de sistema y datos</li><li>Programas y software de productividad</li></ul></details><a class="srv-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%3A%20optimizaci%C3%B3n%20y%20actualizaci%C3%B3n." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: Optimización y actualización"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar</a></div></article>
-   <article class="srv rv"><span class="srv-letra" aria-hidden="true">D</span><div><details><summary><h3>Formateo e instalación de sistemas</h3><p>Windows instalado desde cero, configurado y probado.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Instalación limpia de Windows</li><li>Configuración inicial</li><li>Drivers</li><li>Office</li><li>Usuarios, seguridad y privacidad</li><li>Optimización</li><li>Pruebas finales</li></ul></details><a class="srv-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%3A%20formateo%20e%20instalaci%C3%B3n%20de%20sistemas." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: Formateo e instalación de sistemas"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar</a></div></article>
-   <article class="srv rv"><span class="srv-letra" aria-hidden="true">E</span><div><details><summary><h3>Respaldo y recuperación de datos</h3><p>Sus archivos respaldados, traspasados con cuidado y, cuando se puede, recuperados.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Respaldo de información</li><li>Migración de datos</li><li>Clonación de discos</li><li>Recuperación de datos perdidos, según viabilidad</li><li>Restauración de su entorno de trabajo</li></ul></details><a class="srv-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%3A%20respaldo%20y%20recuperaci%C3%B3n%20de%20datos." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: Respaldo y recuperación de datos"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar</a></div></article>
+   <article class="srv rv"><span class="srv-letra" aria-hidden="true">A</span><div><details><summary><h3>Diagnóstico y reparación</h3><p>Encontramos la causa de la falla, de hardware o de software, y le explicamos cómo resolverla.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Fallas de hardware y software</li><li>Equipos que no encienden o no inician</li><li>Problemas de arranque y errores del sistema</li><li>Pantallas azules, bloqueos y reinicios</li><li>Conectividad, USB, Bluetooth y periféricos</li><li>Controladores (drivers)</li><li>Componentes y almacenamiento</li></ul></details></div></article>
+   <article class="srv rv"><span class="srv-letra" aria-hidden="true">B</span><div><details><summary><h3>Mantención y limpieza</h3><p>Limpieza interna y externa para que su equipo no se caliente y trabaje mejor.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Mantención interna y externa</li><li>Ventiladores y refrigeración</li><li>Limpieza de disipadores</li><li>Cambio de pasta térmica</li><li>Revisión de temperaturas</li><li>Prevención de sobrecalentamiento</li></ul></details></div></article>
+   <article class="srv rv"><span class="srv-letra" aria-hidden="true">C</span><div><details><summary><h3>Optimización y actualización</h3><p>Más velocidad con ajustes, SSD, memoria RAM y un sistema al día.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Windows 10 y 11</li><li>Sistemas operativos compatibles</li><li>Drivers</li><li>Inicio y procesos</li><li>Instalación de SSD</li><li>Ampliación de memoria RAM</li><li>Migración de sistema y datos</li><li>Programas y software de productividad</li></ul></details></div></article>
+   <article class="srv rv"><span class="srv-letra" aria-hidden="true">D</span><div><details><summary><h3>Formateo e instalación de sistemas</h3><p>Windows instalado desde cero, configurado y probado.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Instalación limpia de Windows</li><li>Configuración inicial</li><li>Drivers</li><li>Office</li><li>Usuarios, seguridad y privacidad</li><li>Optimización</li><li>Pruebas finales</li></ul></details></div></article>
+   <article class="srv rv"><span class="srv-letra" aria-hidden="true">E</span><div><details><summary><h3>Respaldo y recuperación de datos</h3><p>Sus archivos respaldados, traspasados con cuidado y, cuando se puede, recuperados.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Respaldo de información</li><li>Migración de datos</li><li>Clonación de discos</li><li>Recuperación de datos perdidos, según viabilidad</li><li>Restauración de su entorno de trabajo</li></ul></details></div></article>
    <article class="srv srv-f rv" id="servicio-f">
     <div class="srv-f-g">
-     <div class="srv-f-txt"><span class="srv-letra" aria-hidden="true">F</span><div><h3>Reparación y recuperación de equipos antiguos</h3><span class="sello">Reparar antes que reemplazar</span><p class="lema">Recuperamos el potencial de su computador. Un equipo antiguo no necesariamente es un equipo obsoleto.</p><details><summary><span class="mas" aria-hidden="true"></span>Ver lo que incluye</summary><ul><li>Evaluación del equipo</li><li>Recuperación del sistema</li><li>Sistemas operativos compatibles</li><li>Instalación de SSD</li><li>Ampliación de memoria RAM</li><li>Equipos con pocos recursos</li><li>Revisión de compatibilidad</li><li>Reutilización de equipos</li></ul></details><div class="srv-f-acc"><a class="boton oro chico" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%3A%20reparaci%C3%B3n%20y%20recuperaci%C3%B3n%20de%20equipos%20antiguos." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: Reparación y recuperación de equipos antiguos"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp</a><a class="enlace" href="#recuperacion">Cómo evaluamos su equipo<svg class="i flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a></div></div></div>
+     <div class="srv-f-txt"><span class="srv-letra" aria-hidden="true">F</span><div><h3>Reparación y recuperación de equipos antiguos</h3><span class="sello">Reparar antes que reemplazar</span><p class="lema">Recuperamos el potencial de su computador. Un equipo antiguo no necesariamente es un equipo obsoleto.</p><details><summary><span class="mas" aria-hidden="true"></span>Ver lo que incluye</summary><ul><li>Evaluación del equipo</li><li>Recuperación del sistema</li><li>Sistemas operativos compatibles</li><li>Instalación de SSD</li><li>Ampliación de memoria RAM</li><li>Equipos con pocos recursos</li><li>Revisión de compatibilidad</li><li>Reutilización de equipos</li></ul></details><div class="srv-f-acc"><a class="enlace" href="#recuperacion">Cómo evaluamos su equipo<svg class="i flecha" aria-hidden="true"><use href="#i-flecha"/></svg></a></div></div></div>
      <figure class="srv-f-foto"><img src="../assets/g4.jpg" alt="Memorias RAM instaladas en un notebook" width="900" height="2061" loading="lazy"></figure>
     </div>
    </article>
-   <article class="srv rv"><span class="srv-letra" aria-hidden="true">G</span><div><details><summary><h3>Asistencia y soporte informático</h3><p>Ayuda con impresoras, redes, programas y seguridad.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Impresoras y periféricos</li><li>Programas</li><li>Redes y Wi-Fi</li><li>Eliminación de virus y malware</li><li>Seguridad</li><li>Asesoría</li></ul></details><a class="srv-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20consultar%20por%3A%20asistencia%20y%20soporte%20inform%C3%A1tico." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp: Asistencia y soporte informático"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar</a></div></article>
+   <article class="srv rv"><span class="srv-letra" aria-hidden="true">G</span><div><details><summary><h3>Asistencia y soporte informático</h3><p>Ayuda con impresoras, redes, programas y seguridad.</p><span class="mas" aria-hidden="true"></span></summary><ul><li>Impresoras y periféricos</li><li>Programas</li><li>Redes y Wi-Fi</li><li>Eliminación de virus y malware</li><li>Seguridad</li><li>Asesoría</li></ul></details></div></article>
   </div>
  </div>
 </section>
@@ -753,7 +766,7 @@ body .fab .fab-txt{display:none}
     </ol>
     <p class="rec-cita">«Menos residuos electrónicos, menos gastos innecesarios y más vida útil para su tecnología.»</p>
     <div class="honesto"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Con honestidad:</strong> no todos los equipos se pueden recuperar. Depende del estado de cada uno, y si repararlo no conviene, se lo explicamos antes de hacer cualquier gasto.</p></div>
-    <a class="boton oro" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web.%20Tengo%20un%20computador%20antiguo%20y%20quiero%20saber%20si%20se%20puede%20recuperar." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por mi equipo</a>
+
    </div>
   </div>
  </div>
@@ -767,10 +780,9 @@ body .fab .fab-txt{display:none}
    <div class="monitor-barra"><span><i class="punto"></i>Así trabaja Enrique</span><span>Fotos reales</span></div>
    <video id="vTrabajos" muted loop playsinline preload="none" data-src="../assets/video-trabajos.mp4" poster="../assets/video-trabajos-portada.jpg" aria-label="Montaje de fotos reales de Enrique Lafuente trabajando y de equipos que ha atendido" width="1280" height="720"></video>
   </div>
-  <div class="monitor-pie rv"><p>¿Su computador anda lento o no enciende? Antes de reemplazarlo, pida un diagnóstico a domicilio.</p><a class="boton oro" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20saber%20si%20mi%20computador%20tiene%20soluci%C3%B3n." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Consultar por WhatsApp</a></div>
+  <div class="monitor-pie rv"><p>¿Su computador anda lento o no enciende? Antes de reemplazarlo, pida un diagnóstico.</p></div>
   <div class="mosaico" aria-label="Fotos de trabajos de Doctor PC">
-   <figure class="rv" style="--i:0"><img src="../assets/t-enrique-cliente.jpg" alt="Enrique Lafuente trabajando a domicilio en el computador de un cliente" width="1100" height="1256" loading="lazy"></figure>
-   <figure class="rv" style="--i:1"><img src="../assets/t-enrique-cliente-2.jpg" alt="Enrique Lafuente y un cliente frente al computador, durante una atención a domicilio" width="689" height="1536" loading="lazy"></figure>
+   <figure class="rv" style="--i:0"><img src="../assets/t-enrique-cliente.jpg" alt="Enrique Lafuente trabajando en el computador de un cliente" width="1100" height="1256" loading="lazy"></figure>
    <figure class="rv" style="--i:2"><img src="../assets/g1.jpg" alt="Ventilador de notebook con polvo acumulado, antes de la limpieza" width="900" height="1200" loading="lazy"></figure>
    <figure class="rv" style="--i:3"><img src="../assets/t-windows11.jpg" alt="Pantalla de un notebook instalando Windows 11" width="1000" height="1333" loading="lazy"></figure>
    <figure class="ancha rv" style="--i:4"><img src="../assets/t-hp-abierto.jpg" alt="Notebook HP abierto sobre la mesa de trabajo, con sus herramientas" width="1280" height="574" loading="lazy"></figure>
@@ -779,19 +791,6 @@ body .fab .fab-txt{display:none}
    <figure class="ancha rv" style="--i:7"><img src="../assets/g2.jpg" alt="Notebook abierto durante la mantención" width="900" height="403" loading="lazy"></figure>
   </div>
   <div class="trab-pie"><p>Más trabajos en su Instagram.</p><a class="enlace" href="https://www.instagram.com/doctorpc_chile/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg>Ver @doctorpc_chile</a></div>
- </div>
-</section>
-
-<section class="seccion" id="como-trabajamos" style="padding-top:0">
- <div class="ancho pasos-g">
-  <div class="cab"><span class="etiqueta">Cómo trabajamos</span><h2>Cinco etapas, <em>sin sorpresas.</em></h2></div>
-  <ol class="pasos" id="pasos">
-   <li><span class="nodo" aria-hidden="true">01</span><h3>Contacto y coordinación</h3><p>Escríbanos por WhatsApp o use el formulario, y coordinamos el día y la hora.</p></li>
-   <li><span class="nodo" aria-hidden="true">02</span><h3>Visita y diagnóstico</h3><p>Vamos a su domicilio y revisamos el equipo.</p></li>
-   <li><span class="nodo" aria-hidden="true">03</span><h3>Explicación y cotización</h3><p>Le explicamos qué tiene y cuánto cuesta, antes de empezar.</p></li>
-   <li><span class="nodo" aria-hidden="true">04</span><h3>Intervención</h3><p>Solo con su autorización. Le avisamos el avance y le enviamos fotos.</p></li>
-   <li><span class="nodo" aria-hidden="true">05</span><h3>Entrega y verificación</h3><p>Le entregamos el equipo y comprobamos que todo funcione bien.</p></li>
-  </ol>
  </div>
 </section>
 
@@ -837,7 +836,7 @@ body .fab .fab-txt{display:none}
 
 <section class="seccion" id="preguntas">
  <div class="ancho faq-g">
-  <div class="faq-cab"><span class="etiqueta">Preguntas frecuentes</span><h2>Lo que más nos <em>preguntan.</em></h2><p class="intro">¿Tiene otra duda? Escríbala por WhatsApp y se la respondemos.</p><p><a class="enlace" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20tengo%20una%20pregunta%3A" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Preguntar por WhatsApp</a></p></div>
+  <div class="faq-cab"><span class="etiqueta">Preguntas frecuentes</span><h2>Lo que más nos <em>preguntan.</em></h2><p class="intro">¿Tiene otra duda? Escríbanos y se la respondemos.</p></div>
   <div class="faq">
    <details><summary>¿Atienden a domicilio?</summary><p>Sí. Doctor PC atiende solo a domicilio, en Concón, Viña del Mar y alrededores, con coordinación previa por WhatsApp.</p></details>
    <details><summary>¿Hacen una evaluación antes de reparar?</summary><p>Sí. Primero se revisa el equipo y se le explica qué tiene, con una cotización antes de empezar. El valor de la visita se lo informamos por WhatsApp al coordinarla.</p></details>
@@ -855,9 +854,9 @@ body .fab .fab-txt{display:none}
   <div class="cab"><span class="etiqueta">Contacto y agenda</span><h2>Coordinemos <em>su visita.</em></h2><p class="intro">Toda la agenda se coordina por WhatsApp, directamente con el técnico.</p></div>
   <div class="con-g">
    <div>
-    <div class="canal rv"><span class="etiqueta">WhatsApp, el canal principal</span><a class="tel" href="tel:+56935912774">+56 9 3591 2774</a><p>Cuéntenos qué le pasa a su equipo y coordinamos el día y la hora de la visita.</p><a class="boton oro" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20coordinar%20una%20visita%20para%20mi%20computador." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a></div>
+    <div class="canal rv"><span class="etiqueta">WhatsApp, el canal principal</span><a class="tel" href="tel:+56935912774">+56 9 3591 2774</a><p>Cuéntenos qué le pasa a su equipo y coordinamos el día y la hora de la visita.</p></div>
     <ul class="datos">
-     <li><svg class="i" aria-hidden="true"><use href="#i-mapa"/></svg><div><b>Zona de cobertura: Concón, Viña del Mar y alrededores</b><p>Solo a domicilio, con coordinación previa.</p></div></li>
+     <li><svg class="i" aria-hidden="true"><use href="#i-mapa"/></svg><div><b>Zona de cobertura: Concón, Viña del Mar y alrededores</b><p>Con coordinación previa.</p></div></li>
      <li><svg class="i" aria-hidden="true"><use href="#i-insta"/></svg><div><b>Instagram</b><a class="enlace" href="https://www.instagram.com/doctorpc_chile/" target="_blank" rel="noopener">@doctorpc_chile</a></div></li>
      <li><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg><div><b>¿Prefiere pedir una hora en línea?</b><p>Puede usar el calendario de reservas. Es una solicitud: la hora queda sujeta a confirmación por WhatsApp.</p><a class="enlace" href="https://calendar.app.google/jKxZfcaCFyLXcHvq6" target="_blank" rel="noopener">Solicitar hora en el calendario</a></div></li>
     </ul>
@@ -884,7 +883,7 @@ body .fab .fab-txt{display:none}
   <svg class="latido" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="base" d="M0 26H470l14 8 18-30 22 36 14-20 10 6H1200"/><path class="traza" pathLength="1" d="M0 26H470l14 8 18-30 22 36 14-20 10 6H1200"/></svg>
   <h2 class="rv" id="cierre-t">Tecnología que se recupera. <span>Confianza que se construye.</span></h2>
   <p class="rv">Antes de reemplazar su computador, pida un diagnóstico.</p>
-  <a class="boton oro rv" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Solicitar diagnóstico por WhatsApp</a>
+
  </div>
 </section>
 </main>
@@ -893,7 +892,7 @@ body .fab .fab-txt{display:none}
  <div class="ancho pie-g">
   <div><img src="../assets/logo-claro.png" alt="Doctor PC" width="406" height="379" loading="lazy"><p><strong style="color:var(--texto)">Doctor PC Concón</strong></p><p>Reparación, mantención y optimización de computadores y notebooks a domicilio.</p><p>Responsable técnico: Enrique Lafuente Díaz-Ripoll, Técnico Superior en Informática.</p></div>
   <div><b>Contacto</b><ul><li><a href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener">WhatsApp +56 9 3591 2774</a></li><li><a href="https://www.instagram.com/doctorpc_chile/" target="_blank" rel="noopener">Instagram @doctorpc_chile</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Doctor%20PC%20Conc%C3%B3n&amp;query_place_id=ChIJZWiuPyDX8KAR--V8i1e7zvE" target="_blank" rel="noopener">Opiniones en Google</a></li><li><a href="https://calendar.app.google/jKxZfcaCFyLXcHvq6" target="_blank" rel="noopener">Solicitar hora en línea</a></li></ul></div>
-  <div><b>Atención</b><p>Solo a domicilio</p><p>Concón, Viña del Mar y alrededores</p><p>Con coordinación previa por WhatsApp</p></div>
+  <div><b>Atención</b><p>Concón, Viña del Mar y alrededores</p><p>Con coordinación previa</p></div>
  </div>
  <div class="ancho pie-b"><span>&copy; <span id="y">2026</span> Doctor PC Concón</span><span class="pie-leg"><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a><a href="/?modo=dia">Ver versión de día</a><a href="#inicio">Volver arriba</a></span></div>
 </footer>
