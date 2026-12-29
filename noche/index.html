@@ -9,7 +9,7 @@
 <!-- Versión de noche (20:00 a 6:59): la portada / manda aquí según la hora. No se indexa: la página que cuenta para Google es /. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://doctorpcchile.cl/">
-<script>/* día (7:00 a 19:59) diseño claro, noche (20:00 a 6:59) diseño oscuro, según la hora del visitante; ?modo=dia o ?modo=noche lo fija mientras navega */(function(){try{var S=sessionStorage,m=/[?&]modo=(dia|noche)/.exec(location.search);if(m)S.setItem('modo',m[1]);var f=S.getItem('modo'),h=new Date().getHours(),n=f?f==='noche':(h>=20||h<7);if(/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp|headless/i.test(navigator.userAgent))return;if(!n)location.replace('/'+location.hash)}catch(e){}})()</script>
+<script>/* día (7:00 a 19:59) diseño claro, noche (20:00 a 6:59) diseño oscuro, según la hora del visitante; ?modo=dia o ?modo=noche lo fija mientras navega */(function(){try{var S=sessionStorage,m=/[?&]modo=(dia|noche)/.exec(location.search);if(m)S.setItem('modo',m[1]);var f=S.getItem('modo'),h=new Date().getHours(),n=f?f==='noche':(h>=20||h<7);if(/google|inspectiontool|bot|crawl|spider|slurp|lighthouse|facebookexternalhit|whatsapp|headless/i.test(navigator.userAgent))return;if(!n)location.replace('/'+location.hash)}catch(e){}})()</script>
 
 <meta property="og:title" content="Doctor PC Concón · Técnico de computadores a domicilio">
 <meta property="og:description" content="Reparación, mantención y optimización de computadores y notebooks a domicilio en Concón, Viña del Mar y alrededores. Reparar antes que reemplazar.">
