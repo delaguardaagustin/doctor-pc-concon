@@ -396,7 +396,7 @@ body .fab .fab-txt{display:none}
  .portada{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(96px + env(safe-area-inset-top,0px))}
  .port-txt{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);column-gap:clamp(36px,5vw,84px);align-items:center}
  .port-txt>*{grid-column:1}
- .port-txt>.retrato{grid-column:2;grid-row:1/span 4;align-self:center}
+ .port-txt>.retrato{grid-column:2;grid-row:1/span 5;align-self:center}
  .port-txt>.etiqueta{align-self:end}
  .retrato{aspect-ratio:4/3;border-radius:24px}
  .retrato img{object-position:80% 40%}
@@ -600,6 +600,8 @@ body .fab .fab-txt{display:none}
 .ficha{margin-top:14px;margin-left:0}
 .retrato,.port-txt>.retrato{aspect-ratio:16/9!important}.retrato img{object-position:50% 50%}
 @media(max-width:560px){.sr-g{grid-template-columns:1fr 1fr;gap:10px}.sr-g a{padding:16px 14px;gap:4px}.sr-g p{display:none}.sr-g h3{font-size:1rem;line-height:1.25}}
+.port-wa{width:fit-content;font-size:1.08rem;min-height:56px}.port-wa b{font-weight:700;letter-spacing:.01em}
+@media (max-width:620px){.port-wa{width:100%}}
 </style>
 <style>
 /* ---------- líneas ondulantes de fondo (pedido de Enrique, 18-12) ---------- */
@@ -655,6 +657,7 @@ main>section:not(.ram):not(.cierre){position:relative;isolation:isolate}
   <div class="port-txt">
    <span class="etiqueta">Servicio técnico · Concón</span>
    <h1><span class="l"><span>Su computador</span></span><span class="l"><span><em>tiene solución.</em></span></span><span class="seg">Técnico a domicilio en Concón y Viña del&nbsp;Mar.</span></h1>
+   <a class="boton oro port-wa" href="https://wa.me/56935912774?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quiero%20solicitar%20un%20diagn%C3%B3stico%20para%20mi%20computador." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp al +56 9 3591 2774"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp <b>+56&nbsp;9&nbsp;3591&nbsp;2774</b></span></a>
    <figure class="retrato">
     <img src="../assets/portada-enrique.jpg" sizes="(min-width:900px) 46vw, 100vw" alt="Enrique Lafuente, técnico de Doctor PC, en su escritorio de trabajo" width="1280" height="720" fetchpriority="high">
    </figure>
@@ -907,7 +910,7 @@ main>section:not(.ram):not(.cierre){position:relative;isolation:isolate}
     <div class="vbien-cab"><img src="../assets/simbolo-dpc-claro.png" alt="" width="42" height="42"><div><b id="vbien-tit">Doctor PC Concón</b><span>A domicilio · 4,9 en Google</span></div></div>
     <button class="vbien-x" type="button" id="vbien-x" aria-label="Cerrar el video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="vbien-vid">
-      <video id="vbien-v" data-src="../assets/video-enrique.mp4" poster="../assets/video-enrique.jpg" playsinline muted loop preload="none" aria-label="Video de Doctor PC con su jingle: diagnóstico de un cargador, memoria RAM, disco SSD, Windows y limpieza de equipos"></video>
+      <video id="vbien-v" data-src="../assets/video-enrique.mp4?v=3012" poster="../assets/video-enrique.jpg?v=3012" playsinline muted loop preload="none" aria-label="Video de Doctor PC con su jingle: diagnóstico de un cargador, memoria RAM, disco SSD, Windows y limpieza de equipos"></video>
       <button class="vbien-son" type="button" id="vbien-son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>Activar sonido</button>
     </div>
     <div class="vbien-txt">
